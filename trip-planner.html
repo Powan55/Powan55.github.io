@@ -45,12 +45,13 @@
         <div><dt>Static hosting</dt><dd>Next.js exports the app to GitHub Pages. The deployed interface does not need a Next.js server.</dd></div>
         <div><dt>Local storage first</dt><dd>Plans use localStorage and photos use IndexedDB. Keeping that data on the device supports offline use. Browser data can be cleared, so local storage has limits as a long-term backup.</dd></div>
         <div><dt>Optional sync</dt><dd>The Firestore layer stays inactive without Firebase configuration. Storage and sync are separate parts of the app; the deployed version uses sign-in.</dd></div>
+        <div><dt>When a sync push fails</dt><dd>Changes go through an outbox. A failed push leaves the change pending, and a later flush retries it. After acknowledgment, later flushes skip it. Editing continues locally while the remote copy lags, which is the tradeoff. See the <a href="https://github.com/Powan55/trip_planner/blob/57584a395f699c85ccaee38dd78b30b6bcc3aba8/trip/core/sync/outbox.ts" target="_blank" rel="noopener noreferrer">outbox</a> and its <a href="https://github.com/Powan55/trip_planner/blob/57584a395f699c85ccaee38dd78b30b6bcc3aba8/trip/lib/__tests__/core-sync-outbox.test.ts" target="_blank" rel="noopener noreferrer">retry tests</a>.</dd></div>
         <div><dt>Cached app shell</dt><dd>A service worker caches the interface for later offline use. That requires an initial load online. A cached shell alone does not guarantee that external map tiles are available offline.</dd></div>
       </dl>
     </section>
     <section id="checks" aria-labelledby="checks-title">
       <h2 id="checks-title">Before a release</h2>
-      <p>Playwright browser tests, Vitest unit tests and axe-core accessibility checks run in GitHub Actions. A version gate blocks publishing without a version bump.</p>
+      <p>Playwright browser tests, Vitest unit tests and axe-core accessibility checks run in GitHub Actions. Pull requests run browser tests. Deployment rejects versions that have already shipped.</p>
       <p>The repository contains the implementation and test suites. Screenshots show the interface; they do not replace trying the app.</p>
       <div class="work-links">
         <a class="btn btn-primary" href="https://github.com/Powan55/trip_planner" target="_blank" rel="noopener noreferrer">Read the code</a>

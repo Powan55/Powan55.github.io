@@ -540,15 +540,6 @@ html[data-theme="light"] .hero-title .accent-text { color: #075985; }
   .hero-inner { grid-template-columns: 1fr; gap: var(--space-3); }
   .hero-photo { grid-column: auto; grid-row: auto; width: 88px; order: -1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent); }
   .hero { align-items: flex-start; padding-block: var(--space-4) var(--space-5); }
-  .hero-text > * { order: 5; }
-  .hero-text > .eyebrow { order: 0; }
-  .hero-text > .hero-title { order: 1; }
-  .hero-text > .hero-role { order: 2; }
-  .hero-text > .hero-facts { order: 3; }
-  .hero-text > .hero-cta { order: 4; }
-  .hero-text > .hero-socials { order: 5; }
-  .hero-text > .hero-lead { order: 6; }
-  .hero-text > .stat-chips { order: 7; }
   .stat-chips { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .stat-chips li { flex-direction: column; align-items: flex-start; gap: 2px; }
   .stat-chips li:last-child { grid-column: 1 / -1; }
@@ -558,7 +549,6 @@ html[data-theme="light"] .hero-title .accent-text { color: #075985; }
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero-cta { width: 100%; }
   .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
-  .hero-cta .btn-link { flex: 0 0 auto; padding-inline: 0; }
 }
 
 .eyebrow--open {
@@ -577,8 +567,6 @@ html[data-theme="light"] .hero-title .accent-text { color: #075985; }
 .hero-facts li { display: flex; align-items: center; gap: 8px; }
 .hero-facts .i { color: var(--accent); }
 
-.cta-note { flex-basis: 100%; font-family: var(--font-mono); font-size: .875rem; color: var(--text-muted); }
-
 .form-hint { font-size: .875rem; color: var(--text-muted); }
 .field--hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
@@ -593,7 +581,7 @@ html[data-theme="light"] .hero-title .accent-text { color: #075985; }
   }
   body { background: #fff; color: #000; }
   #site-header, .aurora, .hero-photo, .to-top, .hero-socials,
-  .contact-right, .footer-socials, .nav-actions, .cta-note, .hero-cta { display: none !important; }
+  .contact-right, .footer-socials, .nav-actions, .hero-cta { display: none !important; }
   .hero { min-height: auto; padding-block: var(--space-4); }
   .section { padding-block: var(--space-4); }
   .accent-text { color: #000 !important; }
