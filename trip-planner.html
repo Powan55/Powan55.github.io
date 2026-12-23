@@ -3,10 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        d.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <title>Trip Planner: Screens and Design | Laxmi Poudel</title>
   <meta name="description" content="A look at Laxmi Poudel's trip planner: sample screens, local storage, optional sync and release checks.">
   <meta name="author" content="Laxmi Poudel">
   <link rel="canonical" href="https://powan55.github.io/trip-planner.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Trip Planner: Screens and Design | Laxmi Poudel">
+  <meta property="og:description" content="A look at Laxmi Poudel's trip planner: sample screens, local storage, optional sync and release checks.">
+  <meta property="og:url" content="https://powan55.github.io/trip-planner.html">
+  <meta property="og:image" content="https://powan55.github.io/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/walkthrough.css">
@@ -15,7 +31,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="walkthrough-header"><div class="container"><a href="index.html#projects">Back to portfolio</a></div></header>
   <main id="main" class="container walkthrough" tabindex="-1">
-    <p class="eyebrow">Solo project</p>
+    <p class="eyebrow">Personal project, primary author</p>
     <h1>Nepal x Japan Trip Planner</h1>
     <p class="walkthrough-lead">Trip plans on the device, with an app shell that can load offline.</p>
     <p>This walkthrough uses sample screenshots. No account needed. The full app requires sign-in.</p>
